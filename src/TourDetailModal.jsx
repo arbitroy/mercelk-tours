@@ -1,5 +1,6 @@
 import { X, MapPin, Calendar, Plane, Car } from 'lucide-react';
 import { COLORS } from './COLORS';
+import { AfricanBorderBand } from './AfricanBorderBand';
 import { useState, useEffect, useRef } from 'react';
 
 export const TourDetailModal = ({ tour, onClose }) => {
@@ -112,10 +113,11 @@ export const TourDetailModal = ({ tour, onClose }) => {
                     }}>
                         <h2 style={{
                             color: COLORS.sage,
-                            fontSize: '2.5rem',
+                            fontSize: 'clamp(2.2rem, 4vw, 2.8rem)',
                             margin: 0,
-                            fontFamily: '"Montserrat", sans-serif',
-                            fontWeight: '300'
+                            fontFamily: 'var(--font-display)',
+                            fontWeight: '600',
+                            letterSpacing: '1px'
                         }}>{tour.name}</h2>
                         <p style={{
                             color: COLORS.sage,
@@ -157,6 +159,8 @@ export const TourDetailModal = ({ tour, onClose }) => {
                         <X size={24} />
                     </button>
                 </div>
+
+                <AfricanBorderBand variant="gold" height={16} />
 
                 {/* Content */}
                 <div style={{

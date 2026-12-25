@@ -78,10 +78,11 @@ const BentoCard = ({ service, index }) => {
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
-                    setTimeout(() => setIsVisible(true), index * 100);
+                    setTimeout(() => setIsVisible(true), index * 80);
+                    observer.unobserve(entry.target);
                 }
             },
-            { threshold: 0.1 }
+            { threshold: 0.05, rootMargin: '0px 0px -5% 0px' }
         );
 
         if (cardRef.current) {
@@ -97,11 +98,13 @@ const BentoCard = ({ service, index }) => {
             style={{
                 opacity: isVisible ? 1 : 0,
                 transform: isVisible
-                    ? isHovered ? 'translateY(-8px) scale(1.02)' : 'translateY(0) scale(1)'
-                    : 'translateY(30px) scale(0.95)',
-                transition: 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
+                    ? isHovered ? 'translateY(-6px)' : 'translateY(0)'
+                    : 'translateY(24px)',
+                transition: 'opacity 0.55s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease',
                 gridArea: service.gridArea,
                 position: 'relative',
+                minWidth: 0,
+                width: '100%',
                 borderRadius: '16px',
                 overflow: 'hidden',
                 border: `2px solid ${COLORS.darkRed}`,
@@ -109,7 +112,7 @@ const BentoCard = ({ service, index }) => {
                 boxShadow: isHovered
                     ? '0 20px 60px rgba(139, 0, 0, 0.3)'
                     : '0 10px 30px rgba(139, 0, 0, 0.15)',
-                minHeight: service.size === 'large' ? '500px' : service.size === 'medium' ? '350px' : '250px'
+                minHeight: service.size === 'large' ? '480px' : service.size === 'medium' ? '300px' : '240px'
             }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
@@ -236,11 +239,11 @@ export const ServicesSection = ({ PatternBackground }) => {
 
                 .bento-grid {
                   display: grid;
-                  grid-template-columns: repeat(4, 1fr);
-                  grid-template-rows: 350px 350px 250px;
+                  grid-template-columns: repeat(4, minmax(0, 1fr));
+                  grid-template-rows: 320px 320px 260px;
                   grid-template-areas:
                     "safari safari excursions excursions"
-                    "safari safari   day-tours booking"
+                    "safari safari day-tours booking"
                     "transfers city-tours day-tours booking";
                   gap: 1.3rem;
                   width: 100%;
@@ -250,18 +253,18 @@ export const ServicesSection = ({ PatternBackground }) => {
 
                 @media (max-width: 1200px) {
                   .bento-grid {
-                    grid-template-columns: repeat(3, 1fr);
-                    grid-template-rows: repeat(3, 250px);
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    grid-template-rows: 280px 280px 260px;
                     grid-template-areas:
                       "safari safari excursions"
                       "safari safari day-tours"
-                      "city-tours transfers day-tours";
+                      "city-tours transfers booking";
                   }
                 }
 
                 @media (max-width: 768px) {
                   .bento-grid {
-                    grid-template-columns: 1fr;
+                    grid-template-columns: minmax(0, 1fr);
                     grid-template-rows: auto;
                     grid-template-areas:
                       "safari"
@@ -284,8 +287,11 @@ export const ServicesSection = ({ PatternBackground }) => {
                  <AfricanPatternCircle
                   patternSrc="/pattern3_african.svg"
                   position="right"
-                  size={500}
-                  opacity={0.9}
+                  size={520}
+                  opacity={0.22}
+                  color={COLORS.darkRed}
+                  spinDuration={105}
+                  reverse
                 />
                 {PatternBackground && (
                     <div style={{
@@ -293,7 +299,7 @@ export const ServicesSection = ({ PatternBackground }) => {
                         inset: 0,
                         zIndex: 0
                     }}>
-                        <PatternBackground color={COLORS.darkRed} opacity={0.2} />
+                        <PatternBackground color={COLORS.darkRed} opacity={0.09} />
                     </div>
                 )}
 
@@ -321,10 +327,10 @@ export const ServicesSection = ({ PatternBackground }) => {
                         marginBottom: '4rem'
                     }}>
                         <h2 style={{
-                            fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+                            fontSize: 'clamp(2.8rem, 5vw, 4.2rem)',
                             color: COLORS.darkRed,
-                            fontFamily: '"Montserrat", sans-serif',
-                            fontWeight: '300',
+                            fontFamily: 'var(--font-display)',
+                            fontWeight: '600',
                             marginBottom: '1rem',
                             letterSpacing: '2px'
                         }}>

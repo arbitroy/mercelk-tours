@@ -1,6 +1,8 @@
+import { useMemo } from 'react';
 import { X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { AboutSection } from './AboutSection';
+import { AfricanBorderBand } from './AfricanBorderBand';
 import { COLORS, MENU_ITEMS, SOCIAL_ITEMS } from './COLORS';
 import { BookingForm } from './BookingForm';
 import { ExcursionsSection } from './ExcursionsSection';
@@ -11,28 +13,25 @@ import { ToursSection } from './ToursSection';
 import { Footer } from './Footer';
 import { ServicesSection } from './ServicesSection';
 
-// Pattern Background Component with Opacity Change
-const PatternBackground = ({ color = COLORS.darkRed, opacity = 0.32 }) => {
-  const [sectionOpacity, setSectionOpacity] = useState(1);
+// Larger, calmer East African geometric diamond/chevron woven pattern
+const PatternBackground = ({ color = COLORS.darkRed, opacity = 0.1 }) => {
+  const [scrollFactor, setScrollFactor] = useState(1);
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      // Calculate opacity based on scroll position
-      const windowHeight = window.innerHeight;
-      const scrollPosition = currentScrollY % (windowHeight * 1.5);
-      
-      const fadePoint = windowHeight * 0.75;
-      let calculatedOpacity;
-      
-      if (scrollPosition < fadePoint) {
-        calculatedOpacity = Math.min(1, scrollPosition / (fadePoint * 0.5));
-      } else {
-        calculatedOpacity = Math.max(0.4, 1 - ((scrollPosition - fadePoint) / (fadePoint * 0.5)));
-      }
-      
-      setSectionOpacity(calculatedOpacity);
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const windowHeight = window.innerHeight || 1;
+        const scrollPosition = window.scrollY % (windowHeight * 1.5);
+        const fadePoint = windowHeight * 0.75;
+        const calculated = scrollPosition < fadePoint
+          ? Math.min(1, 0.7 + (scrollPosition / fadePoint) * 0.3)
+          : Math.max(0.7, 1 - ((scrollPosition - fadePoint) / fadePoint) * 0.3);
+        setScrollFactor(calculated);
+        ticking = false;
+      });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -40,24 +39,27 @@ const PatternBackground = ({ color = COLORS.darkRed, opacity = 0.32 }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const finalOpacity = opacity * sectionOpacity;
-
-  const svgPattern = `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='0' y1='15' x2='60' y2='15' stroke='${encodeURIComponent(color)}' stroke-width='1' opacity='${finalOpacity * 0.875}'/%3E%3Cline x1='0' y1='45' x2='60' y2='45' stroke='${encodeURIComponent(color)}' stroke-width='1' opacity='${finalOpacity * 0.875}'/%3E%3Cline x1='10' y1='0' x2='10' y2='10' stroke='${encodeURIComponent(color)}' stroke-width='1.5' opacity='${finalOpacity}'/%3E%3Cline x1='30' y1='5' x2='30' y2='15' stroke='${encodeURIComponent(color)}' stroke-width='1.5' opacity='${finalOpacity}'/%3E%3Cline x1='50' y1='0' x2='50' y2='10' stroke='${encodeURIComponent(color)}' stroke-width='1.5' opacity='${finalOpacity}'/%3E%3Cpath d='M20 25 L 25 30 M 25 25 L 20 30' stroke='${encodeURIComponent(color)}' stroke-width='1' opacity='${finalOpacity * 0.9375}'/%3E%3Cpath d='M40 25 L 45 30 M 45 25 L 40 30' stroke='${encodeURIComponent(color)}' stroke-width='1' opacity='${finalOpacity * 0.9375}'/%3E%3Cpath d='M0 55 L 5 50 L 10 55 L 15 50 L 20 55' stroke='${encodeURIComponent(color)}' stroke-width='1' fill='none' opacity='${finalOpacity * 0.875}'/%3E%3Ccircle cx='30' cy='30' r='1.5' fill='${encodeURIComponent(color)}' opacity='${finalOpacity}'/%3E%3Ccircle cx='15' cy='40' r='1.5' fill='${encodeURIComponent(color)}' opacity='${finalOpacity}'/%3E%3Ccircle cx='45' cy='40' r='1.5' fill='${encodeURIComponent(color)}' opacity='${finalOpacity}'/%3E%3C/svg%3E")`;
+  const svgPattern = useMemo(() => {
+    const encoded = encodeURIComponent(color);
+    return `url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 8 L112 60 L60 112 L8 60 Z' fill='none' stroke='${encoded}' stroke-width='1.2' opacity='0.75'/%3E%3Cpath d='M60 28 L92 60 L60 92 L28 60 Z' fill='none' stroke='${encoded}' stroke-width='1' opacity='0.55'/%3E%3Cpath d='M60 44 L76 60 L60 76 L44 60 Z' fill='${encoded}' opacity='0.22'/%3E%3Cpath d='M0 0 L18 18 M120 0 L102 18 M0 120 L18 102 M120 120 L102 102' stroke='${encoded}' stroke-width='1.2' opacity='0.6'/%3E%3Ccircle cx='60' cy='60' r='2.5' fill='${encoded}' opacity='0.8'/%3E%3Ccircle cx='0' cy='60' r='2' fill='${encoded}' opacity='0.55'/%3E%3Ccircle cx='120' cy='60' r='2' fill='${encoded}' opacity='0.55'/%3E%3Ccircle cx='60' cy='0' r='2' fill='${encoded}' opacity='0.55'/%3E%3Ccircle cx='60' cy='120' r='2' fill='${encoded}' opacity='0.55'/%3E%3C/svg%3E")`;
+  }, [color]);
 
   return (
-    <div style={{
-      position: 'absolute',
-      inset: 0,
-      backgroundImage: svgPattern,
-      backgroundSize: '60px 60px',
-      pointerEvents: 'none',
-      zIndex: 0,
-      willChange: 'opacity',
-      opacity: sectionOpacity,
-      transition: 'opacity 0.3s ease-out',
-      maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0.8) 100%)',
-      WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0.8) 100%)'
-    }} />
+    <div
+      aria-hidden="true"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        backgroundImage: svgPattern,
+        backgroundSize: '120px 120px',
+        pointerEvents: 'none',
+        zIndex: 0,
+        opacity: opacity * scrollFactor,
+        transition: 'opacity 0.25s ease-out',
+        maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,1) 8%, rgba(0,0,0,1) 92%, rgba(0,0,0,0.6) 100%)',
+        WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,1) 8%, rgba(0,0,0,1) 92%, rgba(0,0,0,0.6) 100%)'
+      }}
+    />
   );
 };
 
@@ -104,7 +106,7 @@ const Lightbox = ({ image, onClose }) => {
 const ContactSection = () => (
   <section id="contact" style={{
     background: COLORS.sage,
-    padding: '6rem 2rem',
+    padding: '5rem 2rem 6rem',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -112,20 +114,20 @@ const ContactSection = () => (
     position: 'relative',
     overflow: 'hidden'
   }}>
-    <PatternBackground color={COLORS.darkRed} opacity={0.28} />
-    
+    <PatternBackground color={COLORS.darkRed} opacity={0.09} />
+
     {/* Gradient at the bottom */}
     <div style={{
       position: 'absolute',
       bottom: 0,
       left: 0,
       right: 0,
-      height: '200px',
-      background: `linear-gradient(to bottom, transparent, ${COLORS.darkRed})`,
+      height: '140px',
+      background: 'linear-gradient(to bottom, transparent, rgba(35, 20, 11, 0.16))',
       pointerEvents: 'none',
       zIndex: 0
     }} />
-    
+
     <div style={{ position: 'relative', zIndex: 1, width: '100%' }}>
       <BookingForm />
     </div>
@@ -138,24 +140,29 @@ const MercelkTours = () => {
   const [lightboxImage, setLightboxImage] = useState(null);
 
   return (
-    <>
-      <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet" />
+    <div style={{ fontFamily: 'var(--font-body)', color: COLORS.brown, position: 'relative' }}>
+      <Header onMenuToggle={() => setIsMenuOpen(!isMenuOpen)} isMenuOpen={isMenuOpen} />
+      <MenuPanel
+        isOpen={isMenuOpen}
+        menuItems={MENU_ITEMS}
+        socialItems={SOCIAL_ITEMS}
+        onClose={() => setIsMenuOpen(false)}
+      />
 
-      <div style={{ fontFamily: '"Montserrat", sans-serif', color: COLORS.brown, position: 'relative' }}>
-        <Header onMenuToggle={() => setIsMenuOpen(!isMenuOpen)} isMenuOpen={isMenuOpen} />
-        <MenuPanel isOpen={isMenuOpen} menuItems={MENU_ITEMS} socialItems={SOCIAL_ITEMS} />
+      <HeroSection PatternBackground={PatternBackground} />
+      <AfricanBorderBand variant="crimson" height={22} animated />
+      <AboutSection PatternBackground={PatternBackground} />
+      <ToursSection PatternBackground={PatternBackground} />
+      <AfricanBorderBand variant="gold" height={20} />
+      <ExcursionsSection PatternBackground={PatternBackground} />
+      <AfricanBorderBand variant="crimson" height={20} />
+      <ServicesSection PatternBackground={PatternBackground} />
+      <ContactSection />
+      <AfricanBorderBand variant="sage" height={22} animated />
+      <Footer PatternBackground={PatternBackground} />
 
-        <HeroSection />
-        <AboutSection PatternBackground={PatternBackground} />
-        <ToursSection PatternBackground={PatternBackground} />
-        <ExcursionsSection />
-        <ServicesSection PatternBackground={PatternBackground} />
-        <ContactSection />
-        <Footer />
-
-        <Lightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
-      </div>
-    </>
+      <Lightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
+    </div>
   );
 };
 

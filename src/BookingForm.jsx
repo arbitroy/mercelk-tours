@@ -201,13 +201,17 @@ export const BookingForm = () => {
     // Fixed button visibility
     useEffect(() => {
         const handleScroll = () => {
-            if (submitButtonRef.current) {
-                const rect = submitButtonRef.current.getBoundingClientRect();
-                setShowFixedButton(rect.top > window.innerHeight);
+            if (formRef.current && submitButtonRef.current) {
+                const formRect = formRef.current.getBoundingClientRect();
+                const submitRect = submitButtonRef.current.getBoundingClientRect();
+                const insideForm = formRect.top < window.innerHeight * 0.5;
+                const submitBelowViewport = submitRect.top > window.innerHeight;
+                setShowFixedButton(insideForm && submitBelowViewport);
             }
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
@@ -579,15 +583,12 @@ ${formData.message || 'No special requests'}
                             marginBottom: '3rem'
                         }}>
                             <h2 style={{
-                                fontSize: '2.5rem',
+                                fontSize: 'clamp(2.4rem, 4vw, 3.2rem)',
                                 color: COLORS.darkRed,
-                                fontFamily: '"Montserrat", sans-serif',
+                                fontFamily: 'var(--font-display)',
                                 fontWeight: '600',
                                 marginBottom: '0.5rem',
-                                background: 'linear-gradient(135deg, #8B0000 0%, #D4AF37 100%)',
-                                WebkitBackgroundClip: 'text',
-                                WebkitTextFillColor: 'transparent',
-                                backgroundClip: 'text'
+                                letterSpacing: '1px'
                             }}>
                                 Book Your Safari Adventure
                             </h2>

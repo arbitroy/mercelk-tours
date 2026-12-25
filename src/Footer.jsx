@@ -1,5 +1,6 @@
 import { COLORS } from './COLORS';
 import { Globe, Instagram, MessageCircle } from 'lucide-react';
+import { Reveal } from './Reveal';
 
 // Footer Component
 export const Footer = ({ PatternBackground }) => (
@@ -16,10 +17,11 @@ export const Footer = ({ PatternBackground }) => (
                 inset: 0,
                 zIndex: 0
             }}>
-                <PatternBackground color={COLORS.sage} opacity={0.18} />
+                <PatternBackground color={COLORS.sage} opacity={0.1} />
             </div>
         )}
         
+        <Reveal y={18} duration={0.6}>
         <div style={{
             maxWidth: '1400px',
             margin: '0 auto',
@@ -80,9 +82,10 @@ export const Footer = ({ PatternBackground }) => (
             position: 'relative',
             zIndex: 1
         }}>
-            <p style={{ opacity: 0.7, fontSize: '0.9rem', fontFamily: '"Montserrat", sans-serif', margin: 0 }}>
+            <p style={{ opacity: 0.7, fontSize: '0.9rem', fontFamily: 'var(--font-body)', margin: 0 }}>
                 © {new Date().getFullYear()} Mercelk Tours. All rights reserved.
             </p>
         </div>
+        </Reveal>
     </footer>
 );

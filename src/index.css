@@ -1,3 +1,14 @@
+:root {
+  --color-sage: #CDCA96;
+  --color-dark-red: #8B0000;
+  --color-gold: #D4AF37;
+  --color-cream: #F5E6D3;
+  --color-brown: #3D2817;
+  --color-espresso: #23140B;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Montserrat", sans-serif;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -13,6 +24,9 @@ body {
   padding: 0;
   min-width: 320px;
   overflow-x: hidden;
+  font-family: var(--font-body);
+  color: var(--color-brown);
+  background: var(--color-sage);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -22,4 +36,138 @@ body {
 #root {
   width: 100%;
   min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+/* Header responsive & scroll-adaptive styling */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  z-index: 1000;
+  transition: background-color 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+}
+
+.site-header--scrolled {
+  background: rgba(205, 202, 150, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(35, 20, 11, 0.14);
+  padding: 0.75rem 2rem;
+}
+
+.site-header__logo {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  transition: width 0.35s ease, height 0.35s ease;
+}
+
+.site-header--scrolled .site-header__logo {
+  width: 52px;
+  height: 52px;
+}
+
+.site-header__brand {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  line-height: 1;
+  white-space: nowrap;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 0.9rem 1.25rem;
+  }
+
+  .site-header--scrolled {
+    padding: 0.65rem 1.25rem;
+  }
+
+  .site-header__logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .site-header--scrolled .site-header__logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .site-header__brand {
+    font-size: 1.2rem;
+    letter-spacing: 1.5px;
+  }
+}
+
+@keyframes africanSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes africanBandDrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tabContentIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
